@@ -6,6 +6,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="지하철에서 한 손으로 하는 야구. 투구, 타격, 주루 모두 직접. 무료, 설치 없이 브라우저에서.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Small Ball">
+  <meta property="og:description" content="지하철에서 한 손으로 하는 야구. 투구, 타격, 주루 모두 직접. 무료, 설치 없이 브라우저에서.">
+  <meta property="og:url" content="https://play.smallball-game.workers.dev/">
+  <meta property="og:image" content="https://play.smallball-game.workers.dev/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <title>Small Ball</title>
   <style>
     html, body { margin: 0; padding: 0; width: 100%; height: 100%; height: 100dvh; background: #0b1220; overflow: hidden;
@@ -37,12 +46,12 @@
     document.addEventListener("gesturestart", function (e) { e.preventDefault(); });
 
     var buildUrl = "Build";
-    var loaderUrl = buildUrl + "/a4fea08e8cc5872908e42d913e0e9c59.loader.js";
+    var loaderUrl = buildUrl + "/b1ae15c99b1f30b53527967bca37bcfc.loader.js";
     var config = {
       arguments: [],
-      dataUrl: buildUrl + "/9498058d50d8ac7c6034c8cb5c1b237d.data.unityweb",
-      frameworkUrl: buildUrl + "/35d145213490f2b500aa856575fda30a.framework.js.unityweb",
-      codeUrl: buildUrl + "/b22b0a638e0706fedba52fe703e4c565.wasm.unityweb",
+      dataUrl: buildUrl + "/9261396b6126cc29761354162461e17d.data.unityweb",
+      frameworkUrl: buildUrl + "/788a74313337a2965dbb8fbf06cd0e88.framework.js.unityweb",
+      codeUrl: buildUrl + "/a4e3bc8e047a1bcf363870fe89b011e4.wasm.unityweb",
       streamingAssetsUrl: "StreamingAssets",
       companyName: "DefaultCompany",
       productName: "Small Ball",
@@ -68,5 +77,6 @@
     script.onerror = function () { msg.textContent = ko ? "파일을 불러오지 못했어요. 새로고침해 주세요." : "Couldn't load the game files. Please refresh."; };
     document.body.appendChild(script);
   </script>
+<!-- Cloudflare Web Analytics: 방문 수 (쿠키 없음) --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4472a3fe7b784ddd8fa0036c032fb5b8"}'></script>
 </body>
 </html>
