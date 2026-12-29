@@ -45,13 +45,33 @@
     document.addEventListener("touchmove", function (e) { e.preventDefault(); }, { passive: false });
     document.addEventListener("gesturestart", function (e) { e.preventDefault(); });
 
+    // 아이폰: 무음 스위치가 켜져 있어도 효과음이 나게 (안 하면 음악만 나고 짧은 소리는 모두 꺼짐)
+    try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) { }
+
+    // 전체 소리를 마지막에 한 번 키우고 넘치는 꼭대기만 누름 (에디터·앱의 MasterBus.cs와 같은 역할. 2.6배와 0.62를 바꾸면 같이 바꿀 것)
+    //  유니티 웹은 소리마다 스피커로 바로 보내서, 그 연결을 가로채 이 단계를 거치게 함
+    try {
+      var connect0 = AudioNode.prototype.connect;
+      AudioNode.prototype.connect = function (to) {
+        var c = this.context;
+        if (to !== c.destination || this.sbBus || (window.OfflineAudioContext && c instanceof OfflineAudioContext && !c.sbTest)) return connect0.apply(this, arguments);
+        if (!c.sbIn) {
+          var g = c.createGain(), s = c.createWaveShaper(), n = 4096, v = new Float32Array(n), K = 0.62, T = 0.99;
+          g.gain.value = 2.6 / 4;   // 곡선은 -1~1만 받으므로 4로 나눠 넣고 곡선에서 되돌림
+          for (var i = 0; i < n; i++) { var x = (i / (n - 1) * 2 - 1) * 4, a = Math.abs(x); if (a > K) { var o = (a - K) / (T - K); a = K + (T - K) * o / Math.sqrt(1 + o * o); } v[i] = x < 0 ? -a : a; }
+          s.curve = v; s.sbBus = g.sbBus = true; connect0.call(g, s); connect0.call(s, c.destination); c.sbIn = g;
+        }
+        arguments[0] = c.sbIn; return connect0.apply(this, arguments);
+      };
+    } catch (e) { }
+
     var buildUrl = "Build";
-    var loaderUrl = buildUrl + "/b1ae15c99b1f30b53527967bca37bcfc.loader.js";
+    var loaderUrl = buildUrl + "/b767bf41728ad5a5de6aff75e6aa180d.loader.js";
     var config = {
       arguments: [],
-      dataUrl: buildUrl + "/9261396b6126cc29761354162461e17d.data.unityweb",
+      dataUrl: buildUrl + "/05b783745a07a6024c80f97ad6b6a3b8.data.unityweb",
       frameworkUrl: buildUrl + "/788a74313337a2965dbb8fbf06cd0e88.framework.js.unityweb",
-      codeUrl: buildUrl + "/a4e3bc8e047a1bcf363870fe89b011e4.wasm.unityweb",
+      codeUrl: buildUrl + "/22ce20754fa1dd21e1830feff66275ce.wasm.unityweb",
       streamingAssetsUrl: "StreamingAssets",
       companyName: "DefaultCompany",
       productName: "Small Ball",
